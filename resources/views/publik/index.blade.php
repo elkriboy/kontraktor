@@ -50,7 +50,7 @@
                         </div>
                         <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center">
                             <img class="img-fluid rounded-3 my-5"
-                                 src="https://dummyimage.com/600x400/343a40/6c757d"
+                                 src="{{ asset('images/kontraktor.png') }}"
                                  alt="Kontraktor" />
                         </div>
                     </div>
