@@ -39,6 +39,8 @@ class PortfolioController extends Controller
             'nama_proyek' => 'required|string|max:255',
             'deskripsi'   => 'required|string',
             'foto'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'tanggal'     => 'nullable|date',
+            'status'      => 'required|string',
         ]);
 
         $fotoPath = null;
@@ -50,6 +52,8 @@ class PortfolioController extends Controller
             'nama_proyek' => $request->nama_proyek,
             'deskripsi'   => $request->deskripsi,
             'foto'        => $fotoPath,
+            'tanggal'     => $request->tanggal,
+            'status'      => $request->status,
         ]);
 
         return redirect()->route('admin.portfolio.index')
@@ -69,6 +73,8 @@ class PortfolioController extends Controller
             'nama_proyek' => 'required|string|max:255',
             'deskripsi'   => 'required|string',
             'foto'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'tanggal'     => 'nullable|date',
+            'status'      => 'required|string',
         ]);
 
         $fotoPath = $portfolio->foto;
@@ -84,6 +90,8 @@ class PortfolioController extends Controller
             'nama_proyek' => $request->nama_proyek,
             'deskripsi'   => $request->deskripsi,
             'foto'        => $fotoPath,
+            'tanggal'     => $request->tanggal,
+            'status'      => $request->status,
         ]);
 
         return redirect()->route('admin.portfolio.index')

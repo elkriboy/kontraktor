@@ -37,6 +37,28 @@
                 @enderror
             </div>
 
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="tanggal" class="form-label fw-semibold">Tanggal Proyek</label>
+                    <input type="date" class="form-control @error('tanggal') is-invalid @enderror"
+                           id="tanggal" name="tanggal" value="{{ old('tanggal', $portfolio->tanggal) }}">
+                    @error('tanggal')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <label for="status" class="form-label fw-semibold">Status Proyek <span class="text-danger">*</span></label>
+                    <select class="form-select @error('status') is-invalid @enderror" id="status" name="status">
+                        <option value="Selesai" {{ old('status', $portfolio->status) == 'Selesai' ? 'selected' : '' }}>Selesai</option>
+                        <option value="Sedang Berjalan" {{ old('status', $portfolio->status) == 'Sedang Berjalan' ? 'selected' : '' }}>Sedang Berjalan</option>
+                        <option value="Dibatalkan" {{ old('status', $portfolio->status) == 'Dibatalkan' ? 'selected' : '' }}>Dibatalkan</option>
+                    </select>
+                    @error('status')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+
             <div class="mb-4">
                 <label for="foto" class="form-label fw-semibold">Foto Proyek</label>
 

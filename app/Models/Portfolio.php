@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Portfolio extends Model
 {
-    protected $fillable = ['nama_proyek', 'deskripsi', 'foto'];
+    protected $fillable = ['nama_proyek', 'deskripsi', 'foto', 'tanggal', 'status'];
 }

@@ -28,6 +28,8 @@
                     <th>Foto</th>
                     <th>Nama Proyek</th>
                     <th>Deskripsi</th>
+                    <th>Status</th>
+                    <th>Tanggal</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -45,6 +47,16 @@
                     <td>{{ $item->nama_proyek }}</td>
                     <td>{{ Str::limit($item->deskripsi, 80) }}</td>
                     <td>
+                        @if($item->status == 'Selesai')
+                            <span class="badge bg-success">{{ $item->status }}</span>
+                        @elseif($item->status == 'Sedang Berjalan')
+                            <span class="badge bg-primary">{{ $item->status }}</span>
+                        @else
+                            <span class="badge bg-danger">{{ $item->status }}</span>
+                        @endif
+                    </td>
+                    <td>{{ $item->tanggal ? \Carbon\Carbon::parse($item->tanggal)->format('d M Y') : '-' }}</td>
+                    <td>
                         <a href="{{ route('admin.portfolio.edit', $item) }}" class="btn btn-warning btn-sm">
                             <i class="fas fa-edit"></i> Edit
                         </a>
@@ -60,7 +72,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="text-center text-muted">Belum ada data proyek.</td>
+                    <td colspan="7" class="text-center text-muted">Belum ada data proyek.</td>
                 </tr>
                 @endforelse
             </tbody>

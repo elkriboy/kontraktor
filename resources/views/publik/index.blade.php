@@ -93,14 +93,59 @@
                                              style="height:200px; object-fit:cover;">
                                     @endif
                                     <div class="card-body p-4">
-                                        <div class="badge bg-primary bg-gradient rounded-pill mb-2">Proyek</div>
+                                        <div class="mb-2">
+                                            @if($item->status == 'Selesai')
+                                                <div class="badge bg-success rounded-pill">{{ $item->status }}</div>
+                                            @elseif($item->status == 'Sedang Berjalan')
+                                                <div class="badge bg-warning text-dark rounded-pill">{{ $item->status }}</div>
+                                            @else
+                                                <div class="badge bg-danger rounded-pill">{{ $item->status ?: 'Selesai' }}</div>
+                                            @endif
+                                        </div>
                                         <h5 class="card-title mb-3">{{ $item->nama_proyek }}</h5>
-                                        <p class="card-text mb-0 text-muted">{{ Str::limit($item->deskripsi, 120) }}</p>
+                                        <p class="card-text mb-3 text-muted">{{ Str::limit($item->deskripsi, 100) }}</p>
+                                        <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalProyek{{ $item->id }}">
+                                            Selengkapnya <i class="bi bi-arrow-right"></i>
+                                        </button>
                                     </div>
                                     <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                         <div class="text-muted small">
                                             <i class="bi bi-calendar3 me-1"></i>
-                                            {{ $item->created_at->format('d M Y') }}
+                                            {{ $item->tanggal ? \Carbon\Carbon::parse($item->tanggal)->format('d M Y') : $item->created_at->format('d M Y') }}
+                                        </div>
+                                    </div>
+
+                                    <!-- Modal -->
+                                    <div class="modal fade" id="modalProyek{{ $item->id }}" tabindex="-1" aria-labelledby="modalProyekLabel{{ $item->id }}" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title fw-bold" id="modalProyekLabel{{ $item->id }}">{{ $item->nama_proyek }}</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body p-4">
+                                                    @if($item->foto)
+                                                        <img src="{{ asset('storage/' . $item->foto) }}" class="img-fluid rounded mb-4 w-100" style="max-height: 400px; object-fit: cover;" alt="{{ $item->nama_proyek }}">
+                                                    @else
+                                                        <img src="https://dummyimage.com/800x400/ced4da/6c757d" class="img-fluid rounded mb-4 w-100" style="max-height: 400px; object-fit: cover;" alt="no image">
+                                                    @endif
+                                                    <div class="d-flex gap-2 mb-3">
+                                                        @if($item->status == 'Selesai')
+                                                            <span class="badge bg-success">{{ $item->status }}</span>
+                                                        @elseif($item->status == 'Sedang Berjalan')
+                                                            <span class="badge bg-warning text-dark">{{ $item->status }}</span>
+                                                        @else
+                                                            <span class="badge bg-danger">{{ $item->status ?: 'Selesai' }}</span>
+                                                        @endif
+                                                        <span class="text-muted small ms-auto"><i class="bi bi-calendar3"></i> {{ $item->tanggal ? \Carbon\Carbon::parse($item->tanggal)->format('d M Y') : $item->created_at->format('d M Y') }}</span>
+                                                    </div>
+                                                    <h6 class="fw-bold mb-2">Deskripsi Proyek:</h6>
+                                                    <p class="text-muted" style="white-space: pre-line;">{{ $item->deskripsi }}</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
