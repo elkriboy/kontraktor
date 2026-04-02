@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
     <title>Login Admin - Kontraktor</title>
     <link href="{{ asset('template-admin/css/styles.css') }}" rel="stylesheet"/>
-    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -87,18 +86,10 @@
         .input-wrapper {
             position: relative;
         }
-        .input-wrapper i {
-            position: absolute;
-            left: 13px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #a0aec0;
-            font-size: 14px;
-        }
         .form-control {
             width: 100%;
             height: 44px;
-            padding: 0 14px 0 38px;
+            padding: 0 14px;
             border: 1.5px solid #e2e8f0;
             border-radius: 8px;
             font-size: 14px;
@@ -153,7 +144,6 @@
 
             @if($errors->has('login'))
                 <div class="alert-error">
-                    <i class="fas fa-exclamation-circle"></i>
                     {{ $errors->first('login') }}
                 </div>
             @endif
@@ -163,7 +153,6 @@
                 <div class="form-group">
                     <label for="username">Username</label>
                     <div class="input-wrapper">
-                        <i class="fas fa-user"></i>
                         <input class="form-control {{ $errors->has('username') ? 'is-invalid' : '' }}"
                                type="text" name="username" id="username"
                                value="{{ old('username') }}"
@@ -174,7 +163,6 @@
                 <div class="form-group">
                     <label for="password">Password</label>
                     <div class="input-wrapper">
-                        <i class="fas fa-lock"></i>
                         <input class="form-control {{ $errors->has('password') ? 'is-invalid' : '' }}"
                                type="password" name="password" id="password"
                                placeholder="Masukkan password" required/>
@@ -182,14 +170,14 @@
                 </div>
 
                 <button type="submit" class="btn-login">
-                    <i class="fas fa-sign-in-alt me-2"></i> Masuk
+                    Masuk
                 </button>
             </form>
 
             <hr class="divider">
             <p class="back-link">
                 <a href="{{ route('publik.index') }}">
-                    <i class="fas fa-arrow-left"></i> Kembali ke Website
+                    Kembali ke Website
                 </a>
             </p>
         </div>
