@@ -40,7 +40,7 @@
                 <input type="file" class="form-control @error('foto') is-invalid @enderror"
                        id="foto" name="foto" accept="image/*"
                        onchange="previewFoto(event)">
-                <div class="form-text">Format: JPG, JPEG, PNG, WEBP. Maks 2MB.</div>
+                <div class="form-text">Format: JPG, JPEG, PNG, WEBP. Maks 5MB.</div>
                 @error('foto')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror

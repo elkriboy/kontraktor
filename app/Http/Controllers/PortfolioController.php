@@ -38,7 +38,7 @@ class PortfolioController extends Controller
         $request->validate([
             'nama_proyek' => 'required|string|max:255',
             'deskripsi'   => 'required|string',
-            'foto'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'foto'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $fotoPath = null;
@@ -68,7 +68,7 @@ class PortfolioController extends Controller
         $request->validate([
             'nama_proyek' => 'required|string|max:255',
             'deskripsi'   => 'required|string',
-            'foto'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'foto'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $fotoPath = $portfolio->foto;
