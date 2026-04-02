@@ -148,9 +148,6 @@
                     <div class="col-auto">
                         <div class="small m-0 text-white">Copyright &copy; Kontraktor {{ date('Y') }}</div>
                     </div>
-                    <div class="col-auto">
-                        <a class="link-light small" href="{{ route('admin.portfolio.index') }}">Admin</a>
-                    </div>
                 </div>
             </div>
         </footer>
