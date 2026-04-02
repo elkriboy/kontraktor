@@ -2,20 +2,22 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\AuthController;
 
-// ===================== PUBLIK =====================
+// PUBLIK
 Route::get('/', [PortfolioController::class, 'index'])->name('publik.index');
 
-// ===================== ADMIN =====================
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', function () {
-        return redirect()->route('admin.portfolio.index');
-    });
+// ADMIN LOGIN (tanpa middleware)
+Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.post');
+Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 
-    Route::get('/portfolio', [PortfolioController::class, 'adminIndex'])->name('portfolio.index');
-    Route::get('/portfolio/create', [PortfolioController::class, 'create'])->name('portfolio.create');
-    Route::post('/portfolio', [PortfolioController::class, 'store'])->name('portfolio.store');
-    Route::get('/portfolio/{portfolio}/edit', [PortfolioController::class, 'edit'])->name('portfolio.edit');
-    Route::put('/portfolio/{portfolio}', [PortfolioController::class, 'update'])->name('portfolio.update');
-    Route::delete('/portfolio/{portfolio}', [PortfolioController::class, 'destroy'])->name('portfolio.destroy');
+// ADMIN (dengan middleware)
+Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function () {
+    Route::get('/', [PortfolioController::class, 'adminIndex'])->name('portfolio.index');
+    Route::get('/create', [PortfolioController::class, 'create'])->name('portfolio.create');
+    Route::post('/', [PortfolioController::class, 'store'])->name('portfolio.store');
+    Route::get('/{portfolio}/edit', [PortfolioController::class, 'edit'])->name('portfolio.edit');
+    Route::put('/{portfolio}', [PortfolioController::class, 'update'])->name('portfolio.update');
+    Route::delete('/{portfolio}', [PortfolioController::class, 'destroy'])->name('portfolio.destroy');
 });
