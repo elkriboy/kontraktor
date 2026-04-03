@@ -163,7 +163,7 @@
                             <div class="d-flex justify-content-center gap-4 flex-wrap">
                                 <div class="text-center">
                                     <i class="bi bi-telephone-fill fs-3 text-primary"></i>
-                                    <p class="mt-1 mb-0">+62 812-3456-7890</p>
+                                    <p class="mt-1 mb-0">+62 xxx-xxxx-xxxx</p>
                                 </div>
                                 <div class="text-center">
                                     <i class="bi bi-envelope-fill fs-3 text-primary"></i>
@@ -171,7 +171,7 @@
                                 </div>
                                 <div class="text-center">
                                     <i class="bi bi-geo-alt-fill fs-3 text-primary"></i>
-                                    <p class="mt-1 mb-0">Surabaya, Jawa Timur</p>
+                                    <p class="mt-1 mb-0">Denpasar, Bali</p>
                                 </div>
                             </div>
                         </div>
@@ -183,9 +183,9 @@
 
         <footer class="bg-dark py-4 mt-auto">
             <div class="container px-5">
-                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
+                <div class="row align-items-center justify-content-center">
                     <div class="col-auto">
-                        <div class="small m-0 text-white">Copyright &copy; Kontraktor {{ date('Y') }}</div>
+                        <div class="small m-0 text-white text-center">Copyright &copy; Kontraktor {{ date('Y') }}</div>
                     </div>
                 </div>
             </div>
