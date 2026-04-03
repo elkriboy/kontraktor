@@ -10,7 +10,7 @@
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
     </head>
     <body class="sb-nav-fixed">
-        {{-- Topnav --}}
+
         <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
             <a class="navbar-brand ps-3" href="{{ route('admin.portfolio.index') }}">Kontraktor Admin</a>
             <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
@@ -25,7 +25,7 @@
         </nav>
 
         <div id="layoutSidenav">
-            {{-- Sidebar --}}
+
             <div id="layoutSidenav_nav">
                 <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
                     <div class="sb-sidenav-menu">
@@ -50,7 +50,6 @@
                 </nav>
             </div>
 
-            {{-- Content --}}
             <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
@@ -72,3 +71,4 @@
         <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
     </body>
 </html>
+

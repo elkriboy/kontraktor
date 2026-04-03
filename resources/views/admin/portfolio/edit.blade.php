@@ -65,7 +65,6 @@
                 <div class="mb-4">
                     <label for="foto" class="form-label fw-semibold">Foto Proyek</label>
 
-                    {{-- Foto saat ini --}}
                     @if($portfolio->foto)
                         <div class="mb-2">
                             <p class="text-muted small mb-1">Foto saat ini:</p>

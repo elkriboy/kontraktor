@@ -8,31 +8,24 @@ use Illuminate\Support\Facades\Storage;
 
 class PortfolioController extends Controller
 {
-    // ===================== PUBLIK =====================
 
-    // Halaman publik - tampilkan semua portofolio
     public function index()
     {
         $portfolios = Portfolio::latest()->get();
         return view('publik.index', compact('portfolios'));
     }
 
-    // ===================== ADMIN =====================
-
-    // Daftar portofolio di admin
     public function adminIndex()
     {
         $portfolios = Portfolio::latest()->get();
         return view('admin.portfolio.index', compact('portfolios'));
     }
 
-    // Form tambah portofolio
     public function create()
     {
         return view('admin.portfolio.create');
     }
 
-    // Simpan portofolio baru
     public function store(Request $request)
     {
         $request->validate([
@@ -60,13 +53,11 @@ class PortfolioController extends Controller
             ->with('success', 'Proyek berhasil ditambahkan!');
     }
 
-    // Form edit portofolio
     public function edit(Portfolio $portfolio)
     {
         return view('admin.portfolio.edit', compact('portfolio'));
     }
 
-    // Update portofolio
     public function update(Request $request, Portfolio $portfolio)
     {
         $request->validate([
@@ -79,7 +70,7 @@ class PortfolioController extends Controller
 
         $fotoPath = $portfolio->foto;
         if ($request->hasFile('foto')) {
-            // Hapus foto lama jika ada
+
             if ($portfolio->foto) {
                 Storage::disk('public')->delete($portfolio->foto);
             }
@@ -98,7 +89,6 @@ class PortfolioController extends Controller
             ->with('success', 'Proyek berhasil diperbarui!');
     }
 
-    // Hapus portofolio
     public function destroy(Portfolio $portfolio)
     {
         if ($portfolio->foto) {
@@ -110,3 +100,4 @@ class PortfolioController extends Controller
             ->with('success', 'Proyek berhasil dihapus!');
     }
 }
+

@@ -12,7 +12,6 @@
     <body class="d-flex flex-column h-100">
         <main class="flex-shrink-0">
 
-            {{-- Navbar --}}
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
                 <div class="container px-5">
                     <a class="navbar-brand" href="{{ route('publik.index') }}">Kontraktor</a>
@@ -31,7 +30,6 @@
                 </div>
             </nav>
 
-            {{-- Hero Header --}}
             <header class="bg-dark py-5">
                 <div class="container px-5">
                     <div class="row gx-5 align-items-center justify-content-center">
@@ -57,7 +55,6 @@
                 </div>
             </header>
 
-            {{-- Portfolio Section --}}
             <section class="py-5" id="portfolio">
                 <div class="container px-5 my-5">
                     <div class="row gx-5 justify-content-center">
@@ -115,7 +112,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Modal -->
                                     <div class="modal fade" id="modalProyek{{ $item->id }}" tabindex="-1" aria-labelledby="modalProyekLabel{{ $item->id }}" aria-hidden="true">
                                         <div class="modal-dialog modal-lg modal-dialog-centered">
                                             <div class="modal-content">
@@ -156,7 +152,6 @@
                 </div>
             </section>
 
-            {{-- Kontak Section --}}
             <section class="py-5 bg-light" id="kontak">
                 <div class="container px-5 my-5">
                     <div class="row gx-5 justify-content-center">
@@ -186,7 +181,6 @@
 
         </main>
 
-        {{-- Footer --}}
         <footer class="bg-dark py-4 mt-auto">
             <div class="container px-5">
                 <div class="row align-items-center justify-content-between flex-column flex-sm-row">
@@ -201,3 +195,4 @@
         <script src="{{ asset('template-publik/js/scripts.js') }}"></script>
     </body>
 </html>
+
